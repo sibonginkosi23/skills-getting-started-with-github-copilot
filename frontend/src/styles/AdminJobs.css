@@ -168,6 +168,15 @@
 
 .btn-activate:hover { filter: brightness(.9); }
 
+.btn-delete {
+  background: #fee2e2;
+  color: #b91c1c;
+  border-color: #fca5a5;
+  font-weight: 700;
+}
+
+.btn-delete:hover { background: #fecaca; }
+
 @media (max-width: 768px) {
   .admin-jobs-container { padding: 1.5rem 1rem; }
   .admin-page-header { flex-direction: column; }

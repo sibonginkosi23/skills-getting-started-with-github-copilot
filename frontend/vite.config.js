@@ -11,6 +11,7 @@ export default defineConfig({
       '/applications': 'http://localhost:8000',
       '/files': 'http://localhost:8000',
       '/profiles': 'http://localhost:8000',
+      '/admin': 'http://localhost:8000',
     },
   },
 })

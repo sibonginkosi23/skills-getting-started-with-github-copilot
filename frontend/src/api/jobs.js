@@ -39,3 +39,7 @@ export const toggleJob = async (jobId) => {
   const response = await apiClient.patch(`/jobs/${jobId}/toggle`);
   return response.data;
 };
+
+export const deleteJob = async (jobId) => {
+  await apiClient.delete(`/jobs/${jobId}`);
+};

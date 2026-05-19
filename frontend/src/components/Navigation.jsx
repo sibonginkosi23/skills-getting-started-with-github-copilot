@@ -30,6 +30,7 @@ export default function Navigation() {
               )}
               {isAdmin && (
                 <>
+                  <NavLink to="/admin/dashboard" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>Dashboard</NavLink>
                   <NavLink to="/admin/jobs" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>Manage Jobs</NavLink>
                   <NavLink to="/admin/applications" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>Applications</NavLink>
                   <NavLink to="/admin/profiles" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>Profiles</NavLink>

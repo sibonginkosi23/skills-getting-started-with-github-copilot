@@ -85,6 +85,7 @@ export default function ApplicationDetail() {
                   <tr>
                     <th>Filename</th>
                     <th>Requirement Match</th>
+                    <th>Download</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -97,6 +98,15 @@ export default function ApplicationDetail() {
                         ) : (
                           <span className="match-badge unmatched">Unmatched</span>
                         )}
+                      </td>
+                      <td>
+                        <a
+                          href={`/files/${doc.stored_filename}`}
+                          download={doc.original_filename}
+                          className="download-link"
+                        >
+                          ↓ Download
+                        </a>
                       </td>
                     </tr>
                   ))}

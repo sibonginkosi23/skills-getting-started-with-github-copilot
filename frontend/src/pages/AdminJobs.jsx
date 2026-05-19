@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { listAllJobs, toggleJob } from '../api/jobs';
+import { listAllJobs, toggleJob, deleteJob } from '../api/jobs';
 import '../styles/AdminJobs.css';
 
 export default function AdminJobs() {
@@ -32,6 +32,16 @@ export default function AdminJobs() {
       setJobs(jobs.map(j => j.id === jobId ? updated : j));
     } catch (err) {
       setError(err.response?.data?.detail || 'Failed to toggle job');
+    }
+  };
+
+  const handleDeleteJob = async (jobId, jobTitle) => {
+    if (!window.confirm(`Are you sure you want to permanently delete "${jobTitle}"?\n\nThis will also delete all applications and uploaded documents for this job. This cannot be undone.`)) return;
+    try {
+      await deleteJob(jobId);
+      setJobs(jobs.filter(j => j.id !== jobId));
+    } catch (err) {
+      setError(err.response?.data?.detail || 'Failed to delete job');
     }
   };
 
@@ -126,6 +136,9 @@ export default function AdminJobs() {
                         <button onClick={() => navigate(`/admin/jobs/${job.id}/edit`)} className="btn-icon btn-edit">✏ Edit</button>
                         <button onClick={() => handleToggleJob(job.id, job.is_active)} className={`btn-icon ${job.is_active ? 'btn-deactivate' : 'btn-activate'}`}>
                           {job.is_active ? 'Deactivate' : 'Activate'}
+                        </button>
+                        <button onClick={() => handleDeleteJob(job.id, job.title)} className="btn-icon btn-delete">
+                          Delete
                         </button>
                       </div>
                     </td>

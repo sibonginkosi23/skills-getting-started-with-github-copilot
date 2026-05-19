@@ -13,6 +13,8 @@ import AdminJobs from './pages/AdminJobs';
 import AdminJobForm from './pages/AdminJobForm';
 import AdminApplications from './pages/AdminApplications';
 import AdminProfiles from './pages/AdminProfiles';
+import AdminDashboard from './pages/AdminDashboard';
+import NotFound from './pages/NotFound';
 import './App.css';
 
 function ProtectedRoute({ children, requiredRole = null }) {
@@ -34,6 +36,14 @@ function ProtectedRoute({ children, requiredRole = null }) {
 }
 
 function AppContent() {
+
+function RootRedirect() {
+  const { isAuthenticated, isAdmin } = useAuth();
+  if (!isAuthenticated) return <Navigate to="/login" />;
+  if (isAdmin) return <Navigate to="/admin/dashboard" />;
+  return <Navigate to="/jobs" />;
+}
+
 
   return (
     <>
@@ -131,9 +141,20 @@ function AppContent() {
               </ProtectedRoute>
             }
           />
+          <Route
+            path="/admin/dashboard"
+            element={
+              <ProtectedRoute requiredRole="admin">
+                <AdminDashboard />
+              </ProtectedRoute>
+            }
+          />
 
           {/* Redirect */}
-          <Route path="/" element={<Navigate to="/jobs" />} />
+          {/* Root redirect */}
+          <Route path="/" element={<RootRedirect />} />
+          {/* 404 catch-all */}
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
     </>

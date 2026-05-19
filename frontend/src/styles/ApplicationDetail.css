@@ -142,6 +142,21 @@
 .match-badge.matched { background: var(--success-bg); color: var(--success-text); }
 .match-badge.unmatched { background: var(--warning-bg); color: var(--warning-text); }
 
+.download-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+  padding: .25rem .6rem;
+  border-radius: var(--radius);
+  background: rgba(99,102,241,.08);
+  transition: background var(--transition);
+}
+.download-link:hover { background: rgba(99,102,241,.18); }
+
 .admin-panel {
   background: linear-gradient(135deg, rgba(99,102,241,.05), rgba(139,92,246,.05));
   border: 1.5px solid rgba(99,102,241,.2);

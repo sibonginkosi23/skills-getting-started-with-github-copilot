@@ -143,6 +143,7 @@ class JobPostOut(BaseModel):
 class DocumentOut(BaseModel):
     id: str
     original_filename: str
+    stored_filename: str
     matched_requirement: Optional[str]
 
 
@@ -425,6 +426,7 @@ def toggle_job(job_id: str, db: sqlite3.Connection = Depends(get_db), _=Depends(
 def _build_app_out(app_row, db) -> ApplicationOut:
     doc_rows = db.execute("SELECT * FROM documents WHERE application_id = ?", (app_row["id"],)).fetchall()
     docs = [DocumentOut(id=r["id"], original_filename=r["original_filename"],
+                        stored_filename=r["stored_filename"],
                         matched_requirement=r["matched_requirement"]) for r in doc_rows]
     applicant = db.execute("SELECT name FROM users WHERE id=?", (app_row["applicant_id"],)).fetchone()
     job = db.execute("SELECT title FROM job_posts WHERE id=?", (app_row["job_id"],)).fetchone()
@@ -511,6 +513,69 @@ def update_application_status(app_id: str, body: StatusUpdateRequest,
     db.commit()
     row = db.execute("SELECT * FROM applications WHERE id=?", (app_id,)).fetchone()
     return _build_app_out(row, db)
+
+
+@app.delete("/jobs/{job_id}", status_code=204)
+def delete_job(job_id: str, db: sqlite3.Connection = Depends(get_db), _=Depends(require_admin)):
+    row = db.execute("SELECT id FROM job_posts WHERE id = ?", (job_id,)).fetchone()
+    if not row:
+        raise HTTPException(status_code=404, detail="Job not found")
+    # Remove uploaded files for all applications linked to this job
+    app_rows = db.execute("SELECT id FROM applications WHERE job_id = ?", (job_id,)).fetchall()
+    for app_row in app_rows:
+        doc_rows = db.execute("SELECT stored_filename FROM documents WHERE application_id = ?", (app_row["id"],)).fetchall()
+        for doc in doc_rows:
+            file_path = UPLOAD_DIR / doc["stored_filename"]
+            if file_path.exists():
+                file_path.unlink()
+        db.execute("DELETE FROM documents WHERE application_id = ?", (app_row["id"],))
+    db.execute("DELETE FROM applications WHERE job_id = ?", (job_id,))
+    db.execute("DELETE FROM job_posts WHERE id = ?", (job_id,))
+    db.commit()
+
+
+@app.get("/admin/stats")
+def get_admin_stats(db: sqlite3.Connection = Depends(get_db), _=Depends(require_admin)):
+    total_jobs = db.execute("SELECT COUNT(*) AS c FROM job_posts").fetchone()["c"]
+    active_jobs = db.execute("SELECT COUNT(*) AS c FROM job_posts WHERE is_active = 1").fetchone()["c"]
+    total_applicants = db.execute("SELECT COUNT(*) AS c FROM users WHERE role = 'applicant'").fetchone()["c"]
+    total_applications = db.execute("SELECT COUNT(*) AS c FROM applications").fetchone()["c"]
+    pending = db.execute("SELECT COUNT(*) AS c FROM applications WHERE status = 'pending'").fetchone()["c"]
+    reviewed = db.execute("SELECT COUNT(*) AS c FROM applications WHERE status = 'reviewed'").fetchone()["c"]
+    accepted = db.execute("SELECT COUNT(*) AS c FROM applications WHERE status = 'accepted'").fetchone()["c"]
+    rejected = db.execute("SELECT COUNT(*) AS c FROM applications WHERE status = 'rejected'").fetchone()["c"]
+    recent = db.execute(
+        """
+        SELECT a.id, a.status, a.submitted_at, u.name AS applicant_name, j.title AS job_title
+        FROM applications a
+        JOIN users u ON u.id = a.applicant_id
+        JOIN job_posts j ON j.id = a.job_id
+        ORDER BY a.submitted_at DESC
+        LIMIT 5
+        """
+    ).fetchall()
+    return {
+        "total_jobs": total_jobs,
+        "active_jobs": active_jobs,
+        "total_applicants": total_applicants,
+        "total_applications": total_applications,
+        "applications_by_status": {
+            "pending": pending,
+            "reviewed": reviewed,
+            "accepted": accepted,
+            "rejected": rejected,
+        },
+        "recent_applications": [
+            {
+                "id": r["id"],
+                "applicant_name": r["applicant_name"],
+                "job_title": r["job_title"],
+                "status": r["status"],
+                "submitted_at": r["submitted_at"],
+            }
+            for r in recent
+        ],
+    }
 
 
 @app.get("/files/{filename}")
