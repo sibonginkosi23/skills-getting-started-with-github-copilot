@@ -2,3 +2,7 @@ fastapi
 uvicorn
 httpx
 watchfiles
+python-jose[cryptography]
+bcrypt
+python-multipart
+aiosqlite

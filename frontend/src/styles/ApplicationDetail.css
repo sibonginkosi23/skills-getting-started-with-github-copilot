@@ -1,0 +1,393 @@
+/* ===== APPLICATION DETAIL ===== */
+.app-detail-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+}
+
+.app-detail-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  animation: fadeIn .3s ease;
+}
+
+.app-detail-header {
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+  padding: 2rem 2.5rem;
+  color: white;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.app-detail-header h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  margin-bottom: .3rem;
+}
+
+.app-detail-header .applicant-line {
+  font-size: .9rem;
+  opacity: .7;
+  font-weight: 400;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .4rem .9rem;
+  border-radius: var(--radius-full);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.status-pending  { background: var(--warning-bg);  color: var(--warning-text); }
+.status-reviewed { background: var(--info-bg);     color: var(--info-text); }
+.status-accepted { background: var(--success-bg);  color: var(--success-text); }
+.status-rejected { background: var(--danger-bg);   color: var(--danger-text); }
+
+.app-detail-body {
+  padding: 2.5rem;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.info-item label {
+  display: block;
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  margin-bottom: .3rem;
+}
+
+.info-item span {
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.section-title {
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  margin-bottom: 1rem;
+}
+
+.docs-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.docs-table thead { background: var(--bg-elevated); }
+
+.docs-table th {
+  padding: .85rem 1rem;
+  text-align: left;
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  border-bottom: 1px solid var(--border);
+}
+
+.docs-table td {
+  padding: .875rem 1rem;
+  border-bottom: 1px solid var(--border);
+  font-size: .9rem;
+  color: var(--text-secondary);
+}
+
+.docs-table tbody tr:last-child td { border-bottom: none; }
+.docs-table tbody tr:hover { background: var(--bg-elevated); }
+
+.match-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .3rem .7rem;
+  border-radius: var(--radius-full);
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.match-badge.matched { background: var(--success-bg); color: var(--success-text); }
+.match-badge.unmatched { background: var(--warning-bg); color: var(--warning-text); }
+
+.admin-panel {
+  background: linear-gradient(135deg, rgba(99,102,241,.05), rgba(139,92,246,.05));
+  border: 1.5px solid rgba(99,102,241,.2);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+}
+
+.admin-panel .section-title { color: var(--primary); }
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .75rem;
+}
+
+.status-action-btn {
+  padding: .75rem .5rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  font-size: .8rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  transition: all var(--transition);
+  background: var(--bg-card);
+}
+
+.status-action-btn.pending   { border-color: var(--warning);  color: var(--warning-text); background: var(--warning-bg); }
+.status-action-btn.reviewed  { border-color: var(--info);     color: var(--info-text);    background: var(--info-bg); }
+.status-action-btn.accepted  { border-color: var(--success);  color: var(--success-text); background: var(--success-bg); }
+.status-action-btn.rejected  { border-color: var(--danger);   color: var(--danger-text);  background: var(--danger-bg); }
+
+.status-action-btn:hover:not(:disabled) { filter: brightness(.9); transform: translateY(-2px); box-shadow: var(--shadow); }
+.status-action-btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+.status-action-btn.active-status { ring: 3px; box-shadow: 0 0 0 3px rgba(0,0,0,.12); }
+
+@media (max-width: 640px) {
+  .app-detail-container { padding: 1.5rem 1rem; }
+  .app-detail-header { padding: 1.5rem; }
+  .app-detail-body { padding: 1.5rem; }
+  .status-grid { grid-template-columns: 1fr 1fr; }
+  .info-grid { grid-template-columns: 1fr 1fr; }
+}
+
+
+.app-detail-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+}
+
+.app-detail-card .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 1rem;
+}
+
+.app-detail-card h2 {
+  color: #333;
+  margin: 0;
+}
+
+.status {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.status-pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status-reviewed {
+  background: #d1ecf1;
+  color: #0c5460;
+}
+
+.status-accepted {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-rejected {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.info {
+  background: #f9f9f9;
+  padding: 1.5rem;
+  border-radius: 6px;
+  margin-bottom: 2rem;
+}
+
+.info p {
+  margin: 0.5rem 0;
+  color: #555;
+}
+
+.info strong {
+  color: #333;
+}
+
+.documents {
+  margin-bottom: 2rem;
+}
+
+.documents h3 {
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.docs-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.docs-table thead {
+  background: #f9f9f9;
+}
+
+.docs-table th,
+.docs-table td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.docs-table th {
+  font-weight: 600;
+  color: #333;
+}
+
+.docs-table td {
+  color: #555;
+}
+
+.match-badge {
+  display: inline-block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.match-badge.matched {
+  background: #d4edda;
+  color: #155724;
+}
+
+.match-badge.unmatched {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.admin-controls {
+  background: #f0f4ff;
+  border-left: 4px solid #667eea;
+  padding: 1.5rem;
+  border-radius: 4px;
+}
+
+.admin-controls h3 {
+  color: #333;
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.status-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.status-btn {
+  flex: 1;
+  min-width: 120px;
+  padding: 0.75rem;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  background: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.status-btn:hover:not(:disabled) {
+  border-color: #667eea;
+  color: #667eea;
+}
+
+.status-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.status-btn-pending {
+  color: #856404;
+  border-color: #ffc107;
+}
+
+.status-btn-reviewed {
+  color: #0c5460;
+  border-color: #17a2b8;
+}
+
+.status-btn-accepted {
+  color: #155724;
+  border-color: #28a745;
+}
+
+.status-btn-rejected {
+  color: #721c24;
+  border-color: #dc3545;
+}
+
+.status-btn-pending:hover:not(:disabled),
+.status-btn-reviewed:hover:not(:disabled),
+.status-btn-accepted:hover:not(:disabled),
+.status-btn-rejected:hover:not(:disabled) {
+  border-width: 2px;
+}
+
+@media (max-width: 600px) {
+  .app-detail-card .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .status-buttons {
+    flex-direction: column;
+  }
+
+  .status-btn {
+    min-width: auto;
+  }
+}
